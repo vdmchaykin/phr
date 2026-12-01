@@ -25,9 +25,27 @@ A work item is **Done** when:
 
 ## Medication journal (Etappe 0)
 
-Console application for tracking medications: name, dosage, date of start, and date of end (optional). This is the first stage of PHR: plain Java, Maven and JUnit 5. The code is in `medication-journal/`.
+Console application for tracking medications: name, dosage, a start date and an optional end date. This is the first stage of PHR: plain Java, Maven and JUnit 5. The code is in `medication-journal/`.
 
 **Requirements:** JDK 25, Maven 3.9+
+
+**Run:**
+```
+cd medication-journal
+mvn compile
+java -cp target/classes de.phr.medjournal.Main
+```
+Or run `de.phr.medjournal.Main` from the IDE.
+
+```
+=== Medication journal ===
+(1) Add medication
+(2) List all
+(0) Exit
+>
+```
+Dates are entered as `YYYY-MM-DD`; leave the end date empty for an ongoing medication.
+Data is kept in memory only and is lost on exit; saving to a CSV file is planned in PHR-25.
 
 **Tests:**
 ```
@@ -35,4 +53,4 @@ cd medication-journal
 mvn test
 ```
 
-Tests run automatically on Github Actions for every pull request and push to main
+Tests run automatically on GitHub Actions for every pull request and push to `main`.
