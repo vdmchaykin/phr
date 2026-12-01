@@ -13,7 +13,7 @@ PHR is a self-hosted personal health record: a set of Java/Spring Boot microserv
 A work item is **Done** when:
 
 - [ ] Acceptance criteria of the Jira ticket are met
-- [ ] Code is merged into `main` via a pull request; ticket key (`PHR-XX`) in branch name, commits and PR title
+- [ ] Code is merged into `Main` via a pull request; ticket key (`PHR-XX`) in branch name, commits and PR title
 - [ ] New or changed logic is covered by tests; all tests pass in CI
 - [ ] Self-review of the diff done, PR template checklist completed
 - [ ] No secrets and no real personal or health data in the repository
