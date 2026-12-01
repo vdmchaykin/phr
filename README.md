@@ -18,10 +18,9 @@ A work item is **Done** when:
 - [ ] Self-review of the diff done, PR template checklist completed
 - [ ] No secrets and no real personal or health data in the repository
 - [ ] API changes reflected in OpenAPI docs; README or ADR updated if behaviour or architecture changed
-- [ ] Learning log entry written
 - [ ] Jira ticket moved to Done
 
-**Spikes** (learning tasks) are done when the findings are written down in `docs/learning-log.md`.
+**Spikes** (research tasks without production code) are done when the findings are written down in `docs/learning-log.md`; for regular tickets no learning log entry is required.
 
 ## Medication journal (Etappe 0)
 
