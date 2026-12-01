@@ -75,7 +75,7 @@ public class ConsoleAppTest {
     @Test
     void unknownOption() {
         String output = run("1\nIbuprofen\n400 mg\n2026-11-30\n2026-12-29\n\n99\n0\n");
-        assertTrue(output.contains("Unknown option"));
+        assertTrue(output.contains("Unknown option: 99"));
     }
 
     @Test
