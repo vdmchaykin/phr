@@ -6,20 +6,26 @@ import de.phr.medjournal.repository.MedicationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.ToDoubleBiFunction;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class MedicationServiceTest {
 
     private MedicationService service;
+    private static final Clock CLOCK = Clock.fixed(Instant.parse("2026-11-16T12:00:00Z") , ZoneOffset.UTC);
+    private LocalDate TODAY = LocalDate.now(CLOCK);
 
     @BeforeEach
     void setUp() {
         MedicationRepository repository = new InMemoryMedicationRepository();
-        service = new MedicationService(repository);
+        service = new MedicationService(repository, CLOCK);
     }
 
     @Test
@@ -52,8 +58,36 @@ class MedicationServiceTest {
     void medicationServiceNullInitialization() {
         InMemoryMedicationRepository repository = null;
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->
-                new MedicationService(repository));
+                new MedicationService(repository, CLOCK));
 
         assertEquals("Repository must not be null", e.getMessage());
+    }
+
+    @Test
+    void listCurrentLeavesCorrectMedications() {
+        Medication med1 = new Medication("Ibuprofen", "400 mg", LocalDate.of(2026, 9, 30), TODAY);
+        Medication med2 = Medication.ongoing("Paracetamol", "400 mg", LocalDate.of(2026, 10, 25));
+        Medication med3 = new Medication("Ibuclin", "400 mg", LocalDate.of(2026, 9, 30), TODAY.minusDays(1));
+        Medication med4 = new Medication("Pentalgin", "400 mg", TODAY.plusDays(1), LocalDate.of(2026, 12, 25));
+        Medication med5 = new Medication("Medikinet", "100 mg", TODAY, LocalDate.of(2026, 12, 25));
+
+        service.add(med1);
+        service.add(med3);
+        service.add(med2);
+        service.add(med4);
+        service.add(med5);
+
+        assertEquals(List.of(med1, med5, med2), service.listCurrent());
+    }
+
+    @Test
+    void listCurrentReturnsEmptyListWIthZeroCurrentMedications() {
+        Medication med1 = new Medication("Ibuprofen", "400 mg", LocalDate.of(2026, 9, 30), TODAY.minusDays(1));
+        Medication med2 = Medication.ongoing("Paracetamol", "400 mg",TODAY.plusDays(1));
+
+        service.add(med1);
+        service.add(med2);
+
+        assertEquals(new ArrayList<>(), service.listCurrent());
     }
 }
