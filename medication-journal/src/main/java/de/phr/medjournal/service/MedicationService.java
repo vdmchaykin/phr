@@ -34,9 +34,9 @@ public class MedicationService {
 
     public List<Medication> listCurrent() {
         List<Medication> medications = repository.findAll();
-
+        LocalDate today = today();
         return medications.stream()
-                .filter(medication -> medication.isActiveOn(today()))
+                .filter(medication -> medication.isActiveOn(today))
                 .sorted(Comparator.comparing(Medication::name, String.CASE_INSENSITIVE_ORDER))
                 .toList();
 

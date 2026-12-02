@@ -90,4 +90,17 @@ class MedicationServiceTest {
 
         assertEquals(new ArrayList<>(), service.listCurrent());
     }
+
+    @Test
+    void listCurrentSortsByNameIgnoringCase() {
+        Medication lowerCase = Medication.ongoing("aspirin", "100 mg", TODAY.minusDays(10));
+        Medication upperCase = Medication.ongoing("Zinc", "15 mg", TODAY.minusDays(10));
+        Medication mixedCase = Medication.ongoing("magnesium", "300 mg", TODAY.minusDays(10));
+
+        service.add(upperCase);
+        service.add(mixedCase);
+        service.add(lowerCase);
+
+        assertEquals(List.of(lowerCase, mixedCase, upperCase), service.listCurrent());
+    }
 }

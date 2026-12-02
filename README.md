@@ -45,7 +45,7 @@ Or run `de.phr.medjournal.Main` from the IDE.
 >
 ```
 Dates are entered as `YYYY-MM-DD`; leave the end date empty for an ongoing medication.
-Data is kept in memory only and is lost on exit; saving to a CSV file is planned in PHR-25.
+Medications are saved to `medications.csv` in the working directory (the folder you start the app from) and loaded again on the next start. Broken lines are skipped with a warning. The file is git-ignored, so data never ends up in the repository.
 
 **Tests:**
 ```
