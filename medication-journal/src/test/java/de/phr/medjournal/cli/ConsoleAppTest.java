@@ -9,7 +9,10 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Scanner;
 
@@ -17,10 +20,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ConsoleAppTest {
     private MedicationService service;
+    private static final Clock CLOCK = Clock.fixed(Instant.parse("2026-11-16T12:00:00Z") , ZoneOffset.UTC);
+    private LocalDate TODAY = LocalDate.now(CLOCK);
 
     @BeforeEach
     void setUp() {
-        service = new MedicationService(new InMemoryMedicationRepository());
+        service = new MedicationService(new InMemoryMedicationRepository(), CLOCK);
     }
 
     private String run(String input) {
@@ -82,5 +87,24 @@ public class ConsoleAppTest {
     void emptyInput() {
         String output = run("");
         assertTrue(output.contains("Bye!"));
+    }
+
+    @Test
+    void listCurrentShowsHeaderWithDateAndOnlyCurrentMedications() {
+        service.add(new Medication("Ibuprofen", "400 mg", TODAY.minusDays(10), TODAY));
+        service.add(new Medication("Paracetamol", "500 mg", TODAY.minusDays(10), TODAY.minusDays(1)));
+
+        String output = run("3\n0\n");
+
+        assertTrue(output.contains("Current medications on 2026-11-16:"));
+        assertTrue(output.contains("Ibuprofen"));
+        assertFalse(output.contains("Paracetamol"));
+    }
+
+    @Test
+    void listCurrentOnEmptyJournalShowsMessage() {
+        String output = run("3\n0\n");
+
+        assertTrue(output.contains("No current medications."));
     }
 }

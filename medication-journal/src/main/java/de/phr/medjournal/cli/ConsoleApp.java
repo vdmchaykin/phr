@@ -44,6 +44,7 @@ public class ConsoleApp {
             switch (command) {
                 case "1" -> addMedication();
                 case "2" -> listAll();
+                case "3" -> listCurrent();
                 case "0" -> running = false;
                 default -> this.out.println("Unknown option: " + command);
             }
@@ -55,6 +56,7 @@ public class ConsoleApp {
         String menu = """
                 (1) Add medication
                 (2) List all
+                (3) List current
                 (0) Exit
                 """;
         this.out.print(menu);
@@ -87,14 +89,29 @@ public class ConsoleApp {
             return;
         }
 
-        for (Medication medication : list) {
-            this.out.println(formatMedicationOutput(medication));
+        printFormatedMedications(list);
+    }
+
+    private void listCurrent() {
+        this.out.println("Current medications on " + this.service.today() + ":");
+        List<Medication> list = this.service.listCurrent();
+        if (list.isEmpty()) {
+            this.out.println("No current medications.");
+            return;
         }
+
+        printFormatedMedications(list);
     }
 
     private String formatMedicationOutput(Medication medication) {
         return "%s | %s | %s - %s".formatted(medication.name(), medication.dosage(),
                 medication.start(), medication.isOngoing() ? "ongoing" : medication.end());
+    }
+
+    private void printFormatedMedications(List<Medication> list) {
+        for (Medication medication : list) {
+            this.out.println(formatMedicationOutput(medication));
+        }
     }
 
     private String readLine(String prompt) {

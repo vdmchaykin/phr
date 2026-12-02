@@ -40,6 +40,7 @@ Or run `de.phr.medjournal.Main` from the IDE.
 === Medication journal ===
 (1) Add medication
 (2) List all
+(3) List current
 (0) Exit
 >
 ```
