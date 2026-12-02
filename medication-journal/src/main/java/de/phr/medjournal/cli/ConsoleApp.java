@@ -4,6 +4,7 @@ import de.phr.medjournal.model.Medication;
 import de.phr.medjournal.service.MedicationService;
 
 import java.io.PrintStream;
+import java.io.UncheckedIOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -79,7 +80,10 @@ public class ConsoleApp {
             this.out.println("Invalid date, expected YYYY-MM-DD");
         } catch (IllegalArgumentException e) {
             this.out.println("Error: " + e.getMessage());
+        } catch (UncheckedIOException e) {
+            this.out.println("Could not save medication: " + e.getMessage());
         }
+
     }
 
     private void listAll() {
